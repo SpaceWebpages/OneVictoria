@@ -22,6 +22,7 @@
 </head>
 <body class="bg-gray-50 font-sans text-gray-800 relative min-h-screen">
 
+    <!-- GLOBAL LOADING SPINNER OVERLAY -->
     <div id="global-loader" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex flex-col items-center justify-center z-[200] transition-all duration-300">
         <div class="bg-white p-6 rounded-2xl shadow-2xl flex flex-col items-center max-w-xs w-full mx-4">
             <div class="w-12 h-12 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mb-4"></div>
@@ -29,8 +30,10 @@
         </div>
     </div>
 
+    <!-- TOAST POPUP CONTAINER -->
     <div id="toast-container" class="fixed bottom-5 right-5 space-y-3 z-[150] max-w-md w-full px-4 sm:px-0 pointer-events-none"></div>
 
+    <!-- GLOBAL WARNING CONFIRMATION MODAL -->
     <div id="warning-confirm-modal" class="hidden fixed inset-0 bg-slate-950/50 backdrop-blur-sm items-center justify-center p-4 z-[120]">
         <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-red-100 text-center transform scale-95 transition-transform">
             <div class="w-16 h-16 bg-red-50 text-red-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl border border-red-200">
@@ -45,6 +48,7 @@
         </div>
     </div>
 
+    <!-- AUTHENTICATION SCREEN (GATEKEEPER) -->
     <div id="auth-screen" class="fixed inset-0 bg-blue-950 flex items-center justify-center p-4 z-[100]">
         <div class="bg-white rounded-2xl max-w-md w-full p-8 shadow-2xl border border-gray-100">
             <div class="text-center mb-6">
@@ -84,7 +88,9 @@
         </div>
     </div>
 
+    <!-- APPLICATION VIEWPORT -->
     <div id="app-viewport" class="hidden">
+        <!-- NAVIGATION HEADER -->
         <nav class="bg-blue-900 text-white sticky top-0 z-50 shadow-md">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex items-center justify-between h-16">
@@ -92,6 +98,15 @@
                         <span class="text-xl font-bold tracking-wider"><i class="fa-solid fa-users-rectangle mr-2"></i>CivicConnect</span>
                         <span id="badge-indicator" class="ml-3 text-xs uppercase px-2 py-0.5 rounded font-bold tracking-wide"></span>
                     </div>
+                    
+                    <!-- RESPONSIVE HAMBURGER BUTTON FOR MOBILE DEVICES -->
+                    <div class="flex md:hidden items-center">
+                        <button onclick="toggleMobileDrawer()" class="text-white text-2xl p-2 outline-none focus:text-blue-200 transition-colors" aria-label="Toggle Menu">
+                            <i class="fa-solid fa-bars"></i>
+                        </button>
+                    </div>
+
+                    <!-- DESKTOP MENU ACTIONS -->
                     <div class="hidden md:flex space-x-2 items-center">
                         <button onclick="switchTab('events')" class="nav-link px-3 py-2 rounded-md text-sm font-medium bg-blue-800">Events</button>
                         <button onclick="switchTab('volunteers')" class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:bg-blue-700">Volunteers</button>
@@ -102,7 +117,7 @@
                         
                         <div class="h-6 w-[1px] bg-blue-700 mx-2"></div>
                         <span id="user-display-email" class="text-xs text-blue-200 font-medium"></span>
-                        <button id="logout-btn" class="ml-2 bg-red-700 hover:bg-red-800 transition-all text-xs font-bold uppercase px-3 py-1.5 rounded">
+                        <button class="logout-action-btn ml-2 bg-red-700 hover:bg-red-800 transition-all text-xs font-bold uppercase px-3 py-1.5 rounded">
                             <i class="fa-solid fa-right-from-bracket mr-1"></i>Logout
                         </button>
                     </div>
@@ -110,8 +125,42 @@
             </div>
         </nav>
 
+        <!-- SIDE MOBILE ROUTER DRAWER MENU -->
+        <div id="mobile-drawer" class="hidden fixed inset-0 z-[110] transition-all duration-300">
+            <!-- Blur Backdrop layer -->
+            <div onclick="toggleMobileDrawer()" class="absolute inset-0 bg-slate-950/60 backdrop-blur-xs"></div>
+            
+            <!-- Side Navigation Links panel -->
+            <div class="absolute top-0 left-0 w-72 bg-blue-950 h-full p-6 shadow-2xl flex flex-col justify-between text-white border-r border-blue-900/40">
+                <div>
+                    <div class="flex items-center justify-between border-b border-blue-900/60 pb-4 mb-6">
+                        <span class="text-lg font-bold tracking-wider"><i class="fa-solid fa-users-rectangle mr-2 text-blue-400"></i>Navigation Menu</span>
+                        <button onclick="toggleMobileDrawer()" class="text-gray-400 hover:text-white text-xl"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    
+                    <div class="space-y-2 flex flex-col">
+                        <button onclick="switchTabMobile('events')" class="mobile-nav-link text-left w-full px-4 py-3 rounded-xl font-medium text-sm bg-blue-900 transition-colors"><i class="fa-solid fa-calendar-day mr-3 w-5"></i>Events</button>
+                        <button onclick="switchTabMobile('volunteers')" class="mobile-nav-link text-left w-full px-4 py-3 rounded-xl font-medium text-sm hover:bg-blue-900/50 transition-colors"><i class="fa-solid fa-handshake-angle mr-3 w-5"></i>Volunteers</button>
+                        <button onclick="switchTabMobile('hours')" class="mobile-nav-link text-left w-full px-4 py-3 rounded-xl font-medium text-sm hover:bg-blue-900/50 transition-colors"><i class="fa-solid fa-stopwatch mr-3 w-5"></i>Hours Tracker</button>
+                        <button onclick="switchTabMobile('announcements')" class="mobile-nav-link text-left w-full px-4 py-3 rounded-xl font-medium text-sm hover:bg-blue-900/50 transition-colors"><i class="fa-solid fa-bullhorn mr-3 w-5"></i>Announcements</button>
+                        <button onclick="switchTabMobile('donations')" class="mobile-nav-link text-left w-full px-4 py-3 rounded-xl font-medium text-sm hover:bg-blue-900/50 transition-colors"><i class="fa-solid fa-hand-holding-dollar mr-3 w-5"></i>Donations</button>
+                        <button id="admin-roster-mobile-btn" onclick="switchTabMobile('admin-panel')" class="mobile-nav-link text-left w-full px-4 py-3 rounded-xl font-medium text-sm hover:bg-amber-800 hidden bg-amber-700 transition-colors"><i class="fa-solid fa-shield-halved mr-3 w-5"></i>Admin Panel</button>
+                    </div>
+                </div>
+
+                <div class="border-t border-blue-900/60 pt-4 mt-auto">
+                    <p class="text-xs text-blue-300 font-semibold mb-2 block truncate"><i class="fa-regular fa-circle-user mr-1.5"></i><span id="user-display-email-mobile"></span></p>
+                    <button class="logout-action-btn w-full bg-red-700 hover:bg-red-800 transition-colors text-sm font-bold uppercase py-2.5 rounded-xl text-center shadow-lg shadow-red-950/40">
+                        <i class="fa-solid fa-right-from-bracket mr-2"></i>Logout Session
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN BODY SECTIONS CONTAINER -->
         <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
             
+            <!-- MODULE 1: EVENTS -->
             <section id="events" class="tab-content">
                 <div class="flex flex-col md:flex-row md:items-center md:justify-between border-b pb-4 mb-6">
                     <div>
@@ -123,6 +172,7 @@
                 <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
             </section>
 
+            <!-- MODULE 2: VOLUNTEERS -->
             <section id="volunteers" class="tab-content hidden">
                 <div class="border-b pb-4 mb-6">
                     <h1 class="text-3xl font-bold text-gray-900">Volunteer Management System</h1>
@@ -170,6 +220,7 @@
                 </div>
             </section>
 
+            <!-- MODULE 3: HOURS TRACKER -->
             <section id="hours" class="tab-content hidden">
                 <div class="border-b pb-4 mb-6">
                     <h1 class="text-3xl font-bold text-gray-900">Community Service Hour Tracking</h1>
@@ -201,6 +252,7 @@
                 </div>
             </section>
 
+            <!-- MODULE 4: ANNOUNCEMENTS -->
             <section id="announcements" class="tab-content hidden">
                 <div class="flex flex-col md:flex-row md:items-center md:justify-between border-b pb-4 mb-6">
                     <div>
@@ -212,6 +264,7 @@
                 <div id="announcements-container" class="space-y-4"></div>
             </section>
 
+            <!-- MODULE 5: DONATIONS -->
             <section id="donations" class="tab-content hidden">
                 <div class="border-b pb-4 mb-6">
                     <h1 class="text-3xl font-bold text-gray-900">Donation & Contribution Tracking</h1>
@@ -255,6 +308,7 @@
                 </div>
             </section>
 
+            <!-- ADMIN PANEL SECTION -->
             <section id="admin-panel" class="tab-content hidden">
                 <div class="border-b pb-4 mb-6">
                     <h1 class="text-3xl font-bold text-gray-900">Administrative Central HUD</h1>
@@ -280,6 +334,7 @@
         </main>
     </div>
 
+    <!-- MODALS -->
     <div id="event-modal" class="fixed inset-0 bg-gray-900 bg-opacity-50 hidden flex items-center justify-center p-4 z-50 animate-fade">
         <div class="bg-white rounded-xl max-w-md w-full p-6 shadow-xl">
             <h3 class="text-xl font-bold mb-4">Create Community Event</h3>
@@ -321,6 +376,7 @@
         </div>
     </div>
 
+    <!-- FIRESTONE REALTIME ARCHITECTURE AND ENGINES -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, doc, deleteDoc, updateDoc, getDocs, where, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
@@ -417,6 +473,7 @@
                 document.getElementById('auth-screen').classList.add('hidden');
                 document.getElementById('app-viewport').classList.remove('hidden');
                 document.getElementById('user-display-email').innerText = user.email;
+                document.getElementById('user-display-email-mobile').innerText = user.email;
 
                 configureDashboardLayout(userRole);
                 initializeRealtimeFeeds();
@@ -440,7 +497,6 @@
 
             showLoading(window.isSignUpMode ? "Registering profile with node network..." : "Verifying encryption keys...");
             
-            // Introduce explicit loading animation delay duration for validation metrics feedback
             setTimeout(async () => {
                 try {
                     if (window.isSignUpMode) {
@@ -461,11 +517,13 @@
             }, 800);
         });
 
-        // Logout Processing Implementation
-        document.getElementById('logout-btn').addEventListener('click', () => {
-            showLoading("Terminating dashboard session...");
-            signOut(auth).then(() => {
-                window.location.reload();
+        // Consolidated Multi-device Logout Interceptor Hooks
+        document.querySelectorAll('.logout-action-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                showLoading("Terminating dashboard session...");
+                signOut(auth).then(() => {
+                    window.location.reload();
+                });
             });
         });
 
@@ -479,6 +537,7 @@
                 badge.className = "ml-3 text-xs uppercase px-2 py-0.5 rounded font-bold tracking-wide bg-amber-500 text-blue-950";
                 
                 document.getElementById('admin-roster-tab-btn').classList.remove('hidden');
+                document.getElementById('admin-roster-mobile-btn').classList.remove('hidden');
                 document.getElementById('create-event-trigger-btn').classList.remove('hidden');
                 document.getElementById('post-notice-trigger-btn').classList.remove('hidden');
                 annSubtitle.innerHTML = 'Important notices, updates, and emergency broadcasts. <span class="text-amber-600 font-medium">(Admin edits automatically save)</span>';
@@ -491,6 +550,7 @@
                 badge.className = "ml-3 text-xs uppercase px-2 py-0.5 rounded font-bold tracking-wide bg-emerald-500 text-white";
                 
                 document.getElementById('admin-roster-tab-btn').classList.add('hidden');
+                document.getElementById('admin-roster-mobile-btn').classList.add('hidden');
                 document.getElementById('create-event-trigger-btn').classList.add('hidden');
                 document.getElementById('post-notice-trigger-btn').classList.add('hidden');
                 annSubtitle.innerText = "Official updates, structural alerts, and announcements broadcasted by town leadership.";
@@ -718,7 +778,7 @@
             });
         }
 
-        // Form publishing interceptors adding loaders & notification hooks
+        // Form templates hook intercepts
         const eventForm = document.getElementById('create-event-form');
         eventForm.addEventListener('submit', async (e) => {
             e.preventDefault();
@@ -846,19 +906,43 @@
         });
     </script>
 
+    <!-- NAVIGATION AND DOM TOGGLES -->
     <script>
         function switchTab(tabId) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
             const element = document.getElementById(tabId);
             if(element) element.classList.remove('hidden');
             
+            // Sync Desktop Nav Active State Highlights
             document.querySelectorAll('.nav-link').forEach(btn => {
                 btn.classList.remove('bg-blue-800');
-                if(btn.innerText.toLowerCase().includes(tabId.substring(0,3))) {
+                if(btn.getAttribute('onclick').includes(`'${tabId}'`)) {
                     btn.classList.add('bg-blue-800');
                 }
             });
+
+            // Sync Mobile Nav Drawer Active Highlights
+            document.querySelectorAll('.mobile-nav-link').forEach(btn => {
+                btn.classList.remove('bg-blue-900');
+                if(btn.getAttribute('onclick').includes(`'${tabId}'`)) {
+                    btn.classList.add('bg-blue-900');
+                } else {
+                    btn.classList.add('hover:bg-blue-900/50');
+                }
+            });
         }
+
+        // Dedicated Mobile Router Interceptor adding view closing triggers
+        function switchTabMobile(tabId) {
+            switchTab(tabId);
+            toggleMobileDrawer();
+        }
+
+        function toggleMobileDrawer() {
+            const drawer = document.getElementById('mobile-drawer');
+            drawer.classList.toggle('hidden');
+        }
+
         function toggleModal(modalId) { document.getElementById(modalId).classList.toggle('hidden'); }
     </script>
 </body>
