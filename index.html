@@ -22,7 +22,6 @@
 </head>
 <body class="bg-gray-50 font-sans text-gray-800 relative min-h-screen">
 
-    <!-- GLOBAL LOADING SPINNER OVERLAY -->
     <div id="global-loader" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex flex-col items-center justify-center z-[200] transition-all duration-300">
         <div class="bg-white p-6 rounded-2xl shadow-2xl flex flex-col items-center max-w-xs w-full mx-4">
             <div class="w-12 h-12 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mb-4"></div>
@@ -30,10 +29,8 @@
         </div>
     </div>
 
-    <!-- TOAST POPUP CONTAINER -->
     <div id="toast-container" class="fixed bottom-5 right-5 space-y-3 z-[150] max-w-md w-full px-4 sm:px-0 pointer-events-none"></div>
 
-    <!-- GLOBAL WARNING CONFIRMATION MODAL -->
     <div id="warning-confirm-modal" class="hidden fixed inset-0 bg-slate-950/50 backdrop-blur-sm items-center justify-center p-4 z-[120]">
         <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-red-100 text-center transform scale-95 transition-transform">
             <div class="w-16 h-16 bg-red-50 text-red-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl border border-red-200">
@@ -48,7 +45,6 @@
         </div>
     </div>
 
-    <!-- AUTHENTICATION SCREEN (GATEKEEPER) -->
     <div id="auth-screen" class="fixed inset-0 bg-blue-950 flex items-center justify-center p-4 z-[100]">
         <div class="bg-white rounded-2xl max-w-md w-full p-8 shadow-2xl border border-gray-100">
             <div class="text-center mb-6">
@@ -88,9 +84,7 @@
         </div>
     </div>
 
-    <!-- APPLICATION VIEWPORT -->
     <div id="app-viewport" class="hidden">
-        <!-- NAVIGATION HEADER -->
         <nav class="bg-blue-900 text-white sticky top-0 z-50 shadow-md">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex items-center justify-between h-16">
@@ -98,15 +92,6 @@
                         <span class="text-xl font-bold tracking-wider"><i class="fa-solid fa-users-rectangle mr-2"></i>CivicConnect</span>
                         <span id="badge-indicator" class="ml-3 text-xs uppercase px-2 py-0.5 rounded font-bold tracking-wide"></span>
                     </div>
-                    
-                    <!-- RESPONSIVE HAMBURGER BUTTON FOR MOBILE DEVICES -->
-                    <div class="flex md:hidden items-center">
-                        <button onclick="toggleMobileDrawer()" class="text-white text-2xl p-2 outline-none focus:text-blue-200 transition-colors" aria-label="Toggle Menu">
-                            <i class="fa-solid fa-bars"></i>
-                        </button>
-                    </div>
-
-                    <!-- DESKTOP MENU ACTIONS -->
                     <div class="hidden md:flex space-x-2 items-center">
                         <button onclick="switchTab('events')" class="nav-link px-3 py-2 rounded-md text-sm font-medium bg-blue-800">Events</button>
                         <button onclick="switchTab('volunteers')" class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:bg-blue-700">Volunteers</button>
@@ -117,7 +102,7 @@
                         
                         <div class="h-6 w-[1px] bg-blue-700 mx-2"></div>
                         <span id="user-display-email" class="text-xs text-blue-200 font-medium"></span>
-                        <button class="logout-action-btn ml-2 bg-red-700 hover:bg-red-800 transition-all text-xs font-bold uppercase px-3 py-1.5 rounded">
+                        <button id="logout-btn" class="ml-2 bg-red-700 hover:bg-red-800 transition-all text-xs font-bold uppercase px-3 py-1.5 rounded">
                             <i class="fa-solid fa-right-from-bracket mr-1"></i>Logout
                         </button>
                     </div>
@@ -125,42 +110,8 @@
             </div>
         </nav>
 
-        <!-- SIDE MOBILE ROUTER DRAWER MENU -->
-        <div id="mobile-drawer" class="hidden fixed inset-0 z-[110] transition-all duration-300">
-            <!-- Blur Backdrop layer -->
-            <div onclick="toggleMobileDrawer()" class="absolute inset-0 bg-slate-950/60 backdrop-blur-xs"></div>
-            
-            <!-- Side Navigation Links panel -->
-            <div class="absolute top-0 left-0 w-72 bg-blue-950 h-full p-6 shadow-2xl flex flex-col justify-between text-white border-r border-blue-900/40">
-                <div>
-                    <div class="flex items-center justify-between border-b border-blue-900/60 pb-4 mb-6">
-                        <span class="text-lg font-bold tracking-wider"><i class="fa-solid fa-users-rectangle mr-2 text-blue-400"></i>Navigation Menu</span>
-                        <button onclick="toggleMobileDrawer()" class="text-gray-400 hover:text-white text-xl"><i class="fa-solid fa-xmark"></i></button>
-                    </div>
-                    
-                    <div class="space-y-2 flex flex-col">
-                        <button onclick="switchTabMobile('events')" class="mobile-nav-link text-left w-full px-4 py-3 rounded-xl font-medium text-sm bg-blue-900 transition-colors"><i class="fa-solid fa-calendar-day mr-3 w-5"></i>Events</button>
-                        <button onclick="switchTabMobile('volunteers')" class="mobile-nav-link text-left w-full px-4 py-3 rounded-xl font-medium text-sm hover:bg-blue-900/50 transition-colors"><i class="fa-solid fa-handshake-angle mr-3 w-5"></i>Volunteers</button>
-                        <button onclick="switchTabMobile('hours')" class="mobile-nav-link text-left w-full px-4 py-3 rounded-xl font-medium text-sm hover:bg-blue-900/50 transition-colors"><i class="fa-solid fa-stopwatch mr-3 w-5"></i>Hours Tracker</button>
-                        <button onclick="switchTabMobile('announcements')" class="mobile-nav-link text-left w-full px-4 py-3 rounded-xl font-medium text-sm hover:bg-blue-900/50 transition-colors"><i class="fa-solid fa-bullhorn mr-3 w-5"></i>Announcements</button>
-                        <button onclick="switchTabMobile('donations')" class="mobile-nav-link text-left w-full px-4 py-3 rounded-xl font-medium text-sm hover:bg-blue-900/50 transition-colors"><i class="fa-solid fa-hand-holding-dollar mr-3 w-5"></i>Donations</button>
-                        <button id="admin-roster-mobile-btn" onclick="switchTabMobile('admin-panel')" class="mobile-nav-link text-left w-full px-4 py-3 rounded-xl font-medium text-sm hover:bg-amber-800 hidden bg-amber-700 transition-colors"><i class="fa-solid fa-shield-halved mr-3 w-5"></i>Admin Panel</button>
-                    </div>
-                </div>
-
-                <div class="border-t border-blue-900/60 pt-4 mt-auto">
-                    <p class="text-xs text-blue-300 font-semibold mb-2 block truncate"><i class="fa-regular fa-circle-user mr-1.5"></i><span id="user-display-email-mobile"></span></p>
-                    <button class="logout-action-btn w-full bg-red-700 hover:bg-red-800 transition-colors text-sm font-bold uppercase py-2.5 rounded-xl text-center shadow-lg shadow-red-950/40">
-                        <i class="fa-solid fa-right-from-bracket mr-2"></i>Logout Session
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- MAIN BODY SECTIONS CONTAINER -->
         <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
             
-            <!-- MODULE 1: EVENTS -->
             <section id="events" class="tab-content">
                 <div class="flex flex-col md:flex-row md:items-center md:justify-between border-b pb-4 mb-6">
                     <div>
@@ -172,7 +123,6 @@
                 <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
             </section>
 
-            <!-- MODULE 2: VOLUNTEERS -->
             <section id="volunteers" class="tab-content hidden">
                 <div class="border-b pb-4 mb-6">
                     <h1 class="text-3xl font-bold text-gray-900">Volunteer Management System</h1>
@@ -220,7 +170,6 @@
                 </div>
             </section>
 
-            <!-- MODULE 3: HOURS TRACKER -->
             <section id="hours" class="tab-content hidden">
                 <div class="border-b pb-4 mb-6">
                     <h1 class="text-3xl font-bold text-gray-900">Community Service Hour Tracking</h1>
@@ -252,7 +201,6 @@
                 </div>
             </section>
 
-            <!-- MODULE 4: ANNOUNCEMENTS -->
             <section id="announcements" class="tab-content hidden">
                 <div class="flex flex-col md:flex-row md:items-center md:justify-between border-b pb-4 mb-6">
                     <div>
@@ -264,7 +212,6 @@
                 <div id="announcements-container" class="space-y-4"></div>
             </section>
 
-            <!-- MODULE 5: DONATIONS -->
             <section id="donations" class="tab-content hidden">
                 <div class="border-b pb-4 mb-6">
                     <h1 class="text-3xl font-bold text-gray-900">Donation & Contribution Tracking</h1>
@@ -308,12 +255,40 @@
                 </div>
             </section>
 
-            <!-- ADMIN PANEL SECTION -->
-            <section id="admin-panel" class="tab-content hidden">
-                <div class="border-b pb-4 mb-6">
+            <section id="admin-panel" class="tab-content hidden space-y-8">
+                <div class="border-b pb-4">
                     <h1 class="text-3xl font-bold text-gray-900">Administrative Central HUD</h1>
                     <p class="text-gray-600">Review system activity, digital metrics, and participant records.</p>
                 </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-gray-800">
+                            <i class="fa-solid fa-signal text-emerald-600 mr-2"></i>System User Registry & Presence HUD
+                        </h3>
+                        <span class="text-xs bg-slate-100 text-slate-600 font-semibold px-2.5 py-1 rounded-md">
+                            Auto-refreshing via Heartbeat
+                        </span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">User Account</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Access Role</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Last Network Sync</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Network Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-presence-table-body" class="bg-white divide-y divide-gray-200">
+                                <tr>
+                                    <td colspan="4" class="px-6 py-4 text-center text-sm text-gray-500">Awaiting operational data stream...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
                 <div class="bg-white p-6 rounded-xl shadow-sm border">
                     <h3 class="text-xl font-bold mb-4 text-gray-800"><i class="fa-solid fa-clipboard-user text-amber-600 mr-2"></i>Digital Event Attendees Log</h3>
                     <div class="overflow-x-auto">
@@ -334,7 +309,6 @@
         </main>
     </div>
 
-    <!-- MODALS -->
     <div id="event-modal" class="fixed inset-0 bg-gray-900 bg-opacity-50 hidden flex items-center justify-center p-4 z-50 animate-fade">
         <div class="bg-white rounded-xl max-w-md w-full p-6 shadow-xl">
             <h3 class="text-xl font-bold mb-4">Create Community Event</h3>
@@ -376,10 +350,65 @@
         </div>
     </div>
 
-    <!-- FIRESTONE REALTIME ARCHITECTURE AND ENGINES -->
+    <script>
+        function toggleAuthMode() {
+            window.isSignUpMode = !window.isSignUpMode;
+            const title = document.getElementById('auth-title');
+            const subtitle = document.getElementById('auth-subtitle');
+            const submitBtn = document.getElementById('auth-submit-btn');
+            const switchText = document.getElementById('auth-switch-text');
+            const switchBtn = document.getElementById('auth-switch-btn');
+            const roleWrapper = document.getElementById('role-selection-wrapper');
+
+            if (window.isSignUpMode) {
+                title.innerText = "Join CivicConnect";
+                subtitle.innerText = "Create a localized portal access identifier";
+                submitBtn.innerText = "Register Account";
+                switchText.innerText = "Already registered?";
+                switchBtn.innerText = "Sign in here";
+                roleWrapper.classList.remove('hidden');
+            } else {
+                title.innerText = "Welcome to CivicConnect";
+                subtitle.innerText = "Please sign in to access your community dashboard";
+                submitBtn.innerText = "Sign In";
+                switchText.innerText = "New to the community?";
+                switchBtn.innerText = "Create an account";
+                roleWrapper.classList.add('hidden');
+            }
+        }
+
+        function toggleModal(id) {
+            const modal = document.getElementById(id);
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                if(id === 'event-modal') modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                if(id === 'event-modal') modal.classList.remove('flex');
+            }
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+            
+            document.querySelectorAll('.nav-link').forEach(el => {
+                el.classList.remove('bg-blue-800');
+                if(el.id === 'admin-roster-tab-btn') {
+                    el.classList.add('bg-amber-700');
+                }
+            });
+            
+            const activeBtn = Array.from(document.querySelectorAll('.nav-link')).find(btn => btn.getAttribute('onclick').includes(tabId));
+            if (activeBtn && tabId !== 'admin-panel') {
+                activeBtn.classList.add('bg-blue-800');
+            }
+        }
+    </script>
+
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, doc, deleteDoc, updateDoc, getDocs, where, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, doc, deleteDoc, updateDoc, getDocs, where, setDoc, getDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
         import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
         const firebaseConfig = {
@@ -397,9 +426,9 @@
 
         window.isAdminActive = false;
         window.dbRef = db;
-        window.isSignUpMode = false;
+        let heartbeatIntervalId = null;
 
-        // --- VISUAL FEEDBACK ENGINES (POPUPS, LOADER & WARNINGS) ---
+        // --- VISUAL FEEDBACK ENGINES ---
         window.showLoading = function(message = "Processing request...") {
             document.getElementById('loader-text').innerText = message;
             document.getElementById('global-loader').classList.remove('hidden');
@@ -440,7 +469,6 @@
             }, 4500);
         };
 
-        // Custom stylized asynchronous warning modal logic
         window.confirmDestructiveAction = function(message) {
             return new Promise((resolve) => {
                 const modal = document.getElementById('warning-confirm-modal');
@@ -459,36 +487,69 @@
             });
         };
 
-        // --- AUTHENTICATION STATE TRACKER & DASHBOARD GENERATOR ---
+        // --- ACCOUNT PRESENCE AND STATUS TRACKERS ---
+        async function updateUserStatus(uid, statusState) {
+            if (!uid) return;
+            try {
+                await updateDoc(doc(db, "users", uid), {
+                    status: statusState,
+                    last_changed: serverTimestamp()
+                });
+            } catch (err) {
+                console.error("Presence Sync Error: ", err);
+            }
+        }
+
+        function startHeartbeat(uid) {
+            stopHeartbeat();
+            // Core lifecycle routine: pings Firestore every 30 seconds to keep last_changed dynamic
+            heartbeatIntervalId = setInterval(() => {
+                updateUserStatus(uid, "online");
+            }, 30000);
+        }
+
+        function stopHeartbeat() {
+            if (heartbeatIntervalId) {
+                clearInterval(heartbeatIntervalId);
+                heartbeatIntervalId = null;
+            }
+        }
+
+        // --- AUTHENTICATION STATE TRACKER ---
         onAuthStateChanged(auth, async (user) => {
             if (user) {
                 showLoading("Authenticating credentials...");
-                const userDoc = await getDoc(doc(db, "users", user.uid));
+                const userDocRef = doc(db, "users", user.uid);
+                const userDoc = await getDoc(userDocRef);
                 let userRole = "resident";
 
                 if (userDoc.exists()) {
                     userRole = userDoc.data().role || "resident";
                 }
 
+                // Explicitly sync tracking flags to Online state
+                await updateUserStatus(user.uid, "online");
+                startHeartbeat(user.uid);
+
                 document.getElementById('auth-screen').classList.add('hidden');
                 document.getElementById('app-viewport').classList.remove('hidden');
                 document.getElementById('user-display-email').innerText = user.email;
-                document.getElementById('user-display-email-mobile').innerText = user.email;
 
                 configureDashboardLayout(userRole);
                 initializeRealtimeFeeds();
+                
                 setTimeout(() => {
                     hideLoading();
                     showToast(`Logged in successfully as ${user.email}`, "success");
                 }, 500);
             } else {
+                stopHeartbeat();
                 document.getElementById('auth-screen').classList.remove('hidden');
                 document.getElementById('app-viewport').classList.add('hidden');
                 hideLoading();
             }
         });
 
-        // Unified Auth Registration & Submission Handler
         document.getElementById('auth-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             const email = document.getElementById('auth-email').value;
@@ -504,6 +565,8 @@
                         await setDoc(doc(db, "users", credentials.user.uid), {
                             email: email,
                             role: selectedRole,
+                            status: "online",
+                            last_changed: serverTimestamp(),
                             createdAt: new Date()
                         });
                         showToast("Account created successfully!", "success");
@@ -517,13 +580,16 @@
             }, 800);
         });
 
-        // Consolidated Multi-device Logout Interceptor Hooks
-        document.querySelectorAll('.logout-action-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                showLoading("Terminating dashboard session...");
-                signOut(auth).then(() => {
-                    window.location.reload();
-                });
+        document.getElementById('logout-btn').addEventListener('click', async () => {
+            showLoading("Terminating dashboard session...");
+            const currentUser = auth.currentUser;
+            if (currentUser) {
+                stopHeartbeat();
+                // Set explicitly to offline on manual logout action
+                await updateUserStatus(currentUser.uid, "offline");
+            }
+            signOut(auth).then(() => {
+                window.location.reload();
             });
         });
 
@@ -537,7 +603,6 @@
                 badge.className = "ml-3 text-xs uppercase px-2 py-0.5 rounded font-bold tracking-wide bg-amber-500 text-blue-950";
                 
                 document.getElementById('admin-roster-tab-btn').classList.remove('hidden');
-                document.getElementById('admin-roster-mobile-btn').classList.remove('hidden');
                 document.getElementById('create-event-trigger-btn').classList.remove('hidden');
                 document.getElementById('post-notice-trigger-btn').classList.remove('hidden');
                 annSubtitle.innerHTML = 'Important notices, updates, and emergency broadcasts. <span class="text-amber-600 font-medium">(Admin edits automatically save)</span>';
@@ -547,403 +612,392 @@
             } else {
                 window.isAdminActive = false;
                 badge.innerText = "Resident Portal";
-                badge.className = "ml-3 text-xs uppercase px-2 py-0.5 rounded font-bold tracking-wide bg-emerald-500 text-white";
+                badge.className = "ml-3 text-xs uppercase px-2 py-0.5 rounded font-bold tracking-wide bg-blue-600 text-white";
                 
                 document.getElementById('admin-roster-tab-btn').classList.add('hidden');
-                document.getElementById('admin-roster-mobile-btn').classList.add('hidden');
                 document.getElementById('create-event-trigger-btn').classList.add('hidden');
                 document.getElementById('post-notice-trigger-btn').classList.add('hidden');
-                annSubtitle.innerText = "Official updates, structural alerts, and announcements broadcasted by town leadership.";
                 
                 document.querySelectorAll('.admin-helper').forEach(el => el.classList.add('hidden'));
                 document.querySelectorAll('.admin-only-action').forEach(el => el.classList.add('hidden'));
             }
-            switchTab('events');
         }
 
-        window.toggleAuthMode = function() {
-            window.isSignUpMode = !window.isSignUpMode;
-            const title = document.getElementById('auth-title');
-            const subtitle = document.getElementById('auth-subtitle');
-            const button = document.getElementById('auth-submit-btn');
-            const switchText = document.getElementById('auth-switch-text');
-            const switchBtn = document.getElementById('auth-switch-btn');
-            const roleWrapper = document.getElementById('role-selection-wrapper');
-
-            if (window.isSignUpMode) {
-                title.innerText = "Create Community Account";
-                subtitle.innerText = "Join CivicConnect to manage your municipal profile";
-                button.innerText = "Register Account";
-                switchText.innerText = "Already registered?";
-                switchBtn.innerText = "Sign In instead";
-                roleWrapper.classList.remove('hidden');
-            } else {
-                title.innerText = "Welcome to CivicConnect";
-                subtitle.innerText = "Please sign in to access your community dashboard";
-                button.innerText = "Sign In";
-                switchText.innerText = "New to the community?";
-                switchBtn.innerText = "Create an account";
-                roleWrapper.classList.add('hidden');
-            }
-        };
-
-        // --- GLOBAL ADMIN DATA CHANGE ROUTER ---
-        window.updateDatabaseField = async function(collectionName, docId, fieldName, value) {
-            if(!window.isAdminActive) return;
-            try {
-                const targetRef = doc(window.dbRef, collectionName, docId);
-                let parsedValue = value.trim();
-                if (fieldName === 'hours') parsedValue = parseInt(parsedValue) || 0;
-
-                await updateDoc(targetRef, { [fieldName]: parsedValue });
-                showToast(`Saved modification to ${fieldName} successfully.`, "success");
-            } catch (err) { showToast(err.message, "error"); }
-        };
-
-        // --- GLOBAL ENTRY REMOVAL CONTROLLER (WITH SAFETY WARNINGS) ---
-        window.removeTargetDocument = async function(collectionName, docId) {
-            if(!window.isAdminActive) return;
-            
-            const confirmed = await confirmDestructiveAction(`Are you entirely sure you want to delete this record from "${collectionName}"? This change clears the record permanently from the production ledger.`);
-            if (confirmed) {
-                showLoading("Purging document record...");
-                setTimeout(async () => {
-                    try { 
-                        await deleteDoc(doc(window.dbRef, collectionName, docId)); 
-                        hideLoading();
-                        showToast("Document deleted successfully.", "info");
-                    } catch(e) { 
-                        hideLoading();
-                        showToast(e.message, "error"); 
-                    }
-                }, 500);
-            } else {
-                showToast("Action canceled by user.", "info");
-            }
-        };
-
-        // --- REALTIME DATABASE SYNCHRONIZERS ---
+        // --- DATA INTERACTION REALTIME SUBSCRIPTIONS ---
         function initializeRealtimeFeeds() {
-            // --- MODULE 1: EVENTS ENGINE ---
-            onSnapshot(query(collection(window.dbRef, "events"), orderBy("date", "asc")), (snapshot) => {
-                const grid = document.getElementById('events-grid');
-                grid.innerHTML = '';
-                snapshot.forEach(doc => {
-                    const data = doc.data();
-                    const id = doc.id;
-                    const escapedTitle = data.title.replace(/'/g, "\\'");
-                    grid.innerHTML += `
-                        <div class="bg-white rounded-xl shadow-sm border p-6 flex flex-col justify-between relative overflow-hidden">
-                            <div>
-                                <div class="flex justify-between items-start mb-3">
-                                    <span class="inline-block text-xs font-semibold tracking-wide uppercase px-2 py-1 rounded bg-blue-100 text-blue-800">${data.category}</span>
-                                    <button onclick="removeTargetDocument('events', '${id}')" class="admin-only-action ${window.isAdminActive ? '' : 'hidden'} text-red-500 hover:text-red-700 p-1 transition-all">
-                                        <i class="fa-solid fa-trash-can text-base"></i>
-                                    </button>
-                                </div>
-                                <h3 contenteditable="${window.isAdminActive}" onblur="updateDatabaseField('events', '${id}', 'title', this.innerText)" class="text-xl font-bold text-gray-900 mb-2 edit-input rounded px-1">${data.title}</h3>
-                                <p class="text-gray-500 text-sm mb-3"><i class="fa-regular fa-calendar-days mr-2"></i>${new Date(data.date).toLocaleString()}</p>
-                                <p contenteditable="${window.isAdminActive}" onblur="updateDatabaseField('events', '${id}', 'desc', this.innerText)" class="text-gray-600 text-sm line-clamp-3 edit-input rounded px-1">${data.desc}</p>
-                            </div>
-                            <button onclick="joinEvent('${id}', '${escapedTitle}')" class="mt-5 w-full bg-blue-50 hover:bg-blue-600 hover:text-white transition-colors text-blue-700 font-medium py-2 px-4 rounded-md text-sm">
-                                <i class="fa-solid fa-hand-holding-hand mr-2"></i>Join Digitally
-                            </button>
-                        </div>
-                    `;
-                });
-            });
-
-            // --- MODULE 2: VOLUNTEERS ENGINE ---
-            onSnapshot(query(collection(window.dbRef, "volunteers"), orderBy("createdAt", "desc")), (snapshot) => {
-                const tbody = document.getElementById('volunteer-table-body');
-                tbody.innerHTML = '';
-                snapshot.forEach(doc => {
-                    const data = doc.data();
-                    const id = doc.id;
-                    tbody.innerHTML += `
-                        <tr>
-                            <td contenteditable="${window.isAdminActive}" onblur="updateDatabaseField('volunteers', '${id}', 'name', this.innerText)" class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 edit-input">${data.name}</td>
-                            <td contenteditable="${window.isAdminActive}" onblur="updateDatabaseField('volunteers', '${id}', 'skills', this.innerText)" class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 edit-input">${data.skills}</td>
-                            <td contenteditable="${window.isAdminActive}" onblur="updateDatabaseField('volunteers', '${id}', 'availability', this.innerText)" class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 edit-input">${data.availability}</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm admin-only-action ${window.isAdminActive ? '' : 'hidden'}">
-                                <button onclick="removeTargetDocument('volunteers', '${id}')" class="text-red-500 hover:text-red-700 transition-colors"><i class="fa-solid fa-trash-can text-base"></i></button>
-                            </td>
-                        </tr>
-                    `;
-                });
-            });
-
-            // --- MODULE 3: HOURS TRACKER LEADERBOARD ---
-            onSnapshot(query(collection(window.dbRef, "hours"), orderBy("hours", "desc")), (snapshot) => {
-                const board = document.getElementById('hours-leaderboard');
-                board.innerHTML = '';
-                snapshot.forEach(doc => {
-                    const data = doc.data();
-                    const id = doc.id;
-                    board.innerHTML += `
-                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg border">
-                            <div class="flex items-center space-x-3 w-3/4">
-                                <div class="h-8 w-8 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-sm shrink-0">
-                                    ${data.name ? data.name.charAt(0).toUpperCase() : 'C'}
-                                </div>
-                                <div class="w-full">
-                                    <p contenteditable="${window.isAdminActive}" onblur="updateDatabaseField('hours', '${id}', 'name', this.innerText)" class="text-sm font-semibold text-gray-900 edit-input rounded px-1">${data.name}</p>
-                                    <p contenteditable="${window.isAdminActive}" onblur="updateDatabaseField('hours', '${id}', 'activity', this.innerText)" class="text-xs text-gray-500 edit-input rounded px-1">${data.activity}</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center space-x-2">
-                                <span contenteditable="${window.isAdminActive}" onblur="updateDatabaseField('hours', '${id}', 'hours', this.innerText)" class="text-sm font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full edit-input">${data.hours}</span>
-                                <button onclick="removeTargetDocument('hours', '${id}')" class="admin-only-action ${window.isAdminActive ? '' : 'hidden'} text-red-500 hover:text-red-700 ml-1 transition-colors"><i class="fa-solid fa-trash-can text-sm"></i></button>
-                            </div>
-                        </div>
-                    `;
-                });
-            });
-
-            // --- MODULE 4: ANNOUNCEMENTS BOARD ---
-            onSnapshot(query(collection(window.dbRef, "announcements"), orderBy("createdAt", "desc")), (snapshot) => {
-                const container = document.getElementById('announcements-container');
-                container.innerHTML = '';
-                
-                if (snapshot.empty) {
-                    container.innerHTML = `
-                        <div class="text-center py-12 border-2 border-dashed border-gray-200 rounded-xl bg-white">
-                            <i class="fa-regular fa-bell-slash text-gray-300 text-4xl mb-3"></i>
-                            <p class="text-gray-500 text-sm">No active public announcements or alerts broadcasted yet.</p>
-                        </div>`;
-                    return;
-                }
-
-                snapshot.forEach(doc => {
-                    const data = doc.data();
-                    const id = doc.id;
-                    let badgColor = 'bg-gray-100 text-gray-800';
-                    if(data.priority === 'Important') badgColor = 'bg-orange-100 text-orange-800';
-                    if(data.priority === 'Emergency') badgColor = 'bg-red-100 text-red-800 animate-pulse';
-
-                    container.innerHTML += `
-                        <div class="bg-white border-l-4 ${data.priority === 'Emergency' ? 'border-red-500' : data.priority === 'Important' ? 'border-orange-500' : 'border-blue-500'} p-5 rounded-r-xl shadow-sm border-t border-b border-r relative">
-                            <div class="flex items-center justify-between mb-2 mr-6">
-                                <h3 contenteditable="${window.isAdminActive}" onblur="updateDatabaseField('announcements', '${id}', 'title', this.innerText)" class="text-lg font-bold text-gray-900 edit-input rounded px-1">${data.title}</h3>
-                                <span class="text-xs font-semibold uppercase px-2 py-1 rounded ${badgColor}">${data.priority}</span>
-                            </div>
-                            <p contenteditable="${window.isAdminActive}" onblur="updateDatabaseField('announcements', '${id}', 'desc', this.innerText)" class="text-gray-600 text-sm whitespace-pre-line edit-input rounded px-1">${data.desc}</p>
-                            <div class="flex justify-between items-center mt-3">
-                                <p class="text-gray-400 text-xs">${data.createdAt ? new Date(data.createdAt.seconds * 1000).toLocaleString() : 'Just now'}</p>
-                                <button onclick="removeTargetDocument('announcements', '${id}')" class="admin-only-action ${window.isAdminActive ? '' : 'hidden'} text-red-500 hover:text-red-700 text-sm transition-colors font-medium"><i class="fa-solid fa-trash-can mr-1"></i> Delete Notice</button>
-                            </div>
-                        </div>
-                    `;
-                });
-            });
-
-            // --- MODULE 5: DONATIONS LEDGER ---
-            onSnapshot(query(collection(window.dbRef, "donations"), orderBy("createdAt", "desc")), (snapshot) => {
-                const tbody = document.getElementById('donation-table-body');
-                tbody.innerHTML = '';
-                snapshot.forEach(doc => {
-                    const data = doc.data();
-                    const id = doc.id;
-                    tbody.innerHTML += `
-                        <tr>
-                            <td contenteditable="${window.isAdminActive}" onblur="updateDatabaseField('donations', '${id}', 'name', this.innerText)" class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 edit-input"><i class="fa-solid fa-heart text-red-400 mr-2"></i>${data.name}</td>
-                            <td contenteditable="${window.isAdminActive}" onblur="updateDatabaseField('donations', '${id}', 'item', this.innerText)" class="px-6 py-4 whitespace-nowrap text-sm font-bold text-emerald-600 edit-input">${data.item}</td>
-                            <td contenteditable="${window.isAdminActive}" onblur="updateDatabaseField('donations', '${id}', 'target', this.innerText)" class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 edit-input">${data.target}</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm admin-only-action ${window.isAdminActive ? '' : 'hidden'}">
-                                <button onclick="removeTargetDocument('donations', '${id}')" class="text-red-500 hover:text-red-700 transition-colors"><i class="fa-solid fa-trash-can text-base"></i></button>
-                            </td>
-                        </tr>
-                    `;
-                });
-            });
-
-            // --- DIGITAL ATTENDEES LOGGER ---
-            onSnapshot(query(collection(window.dbRef, "event_participants"), orderBy("joinedAt", "desc")), (snapshot) => {
-                const tbody = document.getElementById('admin-participants-table-body');
-                tbody.innerHTML = snapshot.empty ? `<tr><td colspan="4" class="px-6 py-4 text-center text-sm text-gray-400">No participants registered in database yet.</td></tr>` : '';
-                snapshot.forEach(doc => {
-                    const data = doc.data();
-                    const id = doc.id;
-                    tbody.innerHTML += `
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-gray-900">${data.residentName}</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-blue-800 font-medium">${data.eventTitle}</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${data.joinedAt ? new Date(data.joinedAt.seconds * 1000).toLocaleString() : 'Just now'}</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm">
-                                <button onclick="removeTargetDocument('event_participants', '${id}')" class="text-red-500 hover:text-red-700 transition-colors"><i class="fa-solid fa-user-minus text-base"></i></button>
-                            </td>
-                        </tr>
-                    `;
-                });
-            });
-        }
-
-        // Form templates hook intercepts
-        const eventForm = document.getElementById('create-event-form');
-        eventForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            showLoading("Publishing scheduled community event...");
-            setTimeout(async () => {
-                try {
-                    await addDoc(collection(window.dbRef, "events"), {
-                        title: document.getElementById('event-title').value,
-                        category: document.getElementById('event-category').value,
-                        date: document.getElementById('event-date').value,
-                        desc: document.getElementById('event-desc').value,
-                        createdAt: new Date()
-                    });
-                    hideLoading();
-                    showToast("Community event published to digital roster.", "success");
-                    eventForm.reset();
-                    toggleModal('event-modal');
-                } catch(err) { hideLoading(); showToast(err.message, "error"); }
-            }, 600);
-        });
-
-        window.joinEvent = async function(eventId, eventTitle) {
-            const residentName = prompt(`Join Event: "${eventTitle}"\nPlease submit your Full Name to register:`);
-            if (!residentName || !residentName.trim()) return;
-            const cleanName = residentName.trim();
-
-            showLoading("Verifying event attendance eligibility...");
-            setTimeout(async () => {
-                try {
-                    const dupCheck = query(collection(window.dbRef, "event_participants"), where("eventId", "==", eventId), where("residentName", "==", cleanName));
-                    const snap = await getDocs(dupCheck);
-                    if (!snap.empty) {
-                        hideLoading();
-                        showToast(`Warning: ${cleanName} is already on this roster list.`, "warning");
+            // Live Stream 1: User Accounts Presence Observer (Admin Panel)
+            if (window.isAdminActive) {
+                onSnapshot(collection(db, "users"), (snapshot) => {
+                    const tbody = document.getElementById('admin-presence-table-body');
+                    tbody.innerHTML = "";
+                    
+                    if (snapshot.empty) {
+                        tbody.innerHTML = `<tr><td colspan="4" class="px-6 py-4 text-center text-sm text-gray-500">No system accounts discovered.</td></tr>`;
                         return;
                     }
-                    await addDoc(collection(window.dbRef, "event_participants"), { eventId, eventTitle, residentName: cleanName, joinedAt: new Date() });
-                    await addDoc(collection(window.dbRef, "hours"), { name: cleanName, activity: `Joined Digitally: ${eventTitle}`, hours: 2, createdAt: new Date() });
-                    hideLoading();
-                    showToast("Attendance verified! 2 community service hours logged.", "success");
-                } catch (err) { hideLoading(); showToast(err.message, "error"); }
-            }, 500);
-        };
 
-        const volunteerForm = document.getElementById('volunteer-form');
-        volunteerForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            showLoading("Uploading volunteer credentials...");
-            setTimeout(async () => {
-                try {
-                    await addDoc(collection(window.dbRef, "volunteers"), {
-                        name: document.getElementById('vol-name').value,
-                        skills: document.getElementById('vol-skills').value,
-                        availability: document.getElementById('vol-avail').value,
-                        createdAt: new Date()
+                    snapshot.docs.forEach(userDoc => {
+                        const data = userDoc.data();
+                        const email = data.email || 'N/A';
+                        const role = data.role || 'resident';
+                        const statusRaw = data.status || 'offline';
+                        const lastChanged = data.last_changed ? data.last_changed.toDate() : null;
+                        
+                        // Fallback logic calculation for unexpected disconnect instances
+                        let isOnline = statusRaw === 'online';
+                        if (lastChanged) {
+                            const diffInMs = Date.now() - lastChanged.getTime();
+                            // If timestamp hasn't processed a heartbeat in over 90 seconds, label as offline
+                            if (diffInMs > 90000) {
+                                isOnline = false;
+                            }
+                        }
+
+                        const statusBadge = isOnline 
+                            ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800"><span class="w-1.5 h-1.5 mr-1.5 bg-emerald-500 rounded-full"></span>Online</span>`
+                            : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800"><span class="w-1.5 h-1.5 mr-1.5 bg-gray-400 rounded-full"></span>Offline</span>`;
+
+                        const timeDisplay = lastChanged ? lastChanged.toLocaleString() : 'Never';
+
+                        const tr = document.createElement('tr');
+                        tr.className = "hover:bg-slate-50 transition-colors";
+                        tr.innerHTML = `
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-gray-900">${email}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600 capitalize">${role}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${timeDisplay}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm">${statusBadge}</td>
+                        `;
+                        tbody.appendChild(tr);
                     });
-                    hideLoading();
-                    showToast("Registration profile uploaded successfully!", "success");
-                    volunteerForm.reset();
-                } catch (err) { hideLoading(); showToast(err.message, "error"); }
-            }, 400);
-        });
-
-        const hoursForm = document.getElementById('hours-form');
-        hoursForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            showLoading("Logging contribution metrics...");
-            setTimeout(async () => {
-                try {
-                    await addDoc(collection(window.dbRef, "hours"), {
-                        name: document.getElementById('hour-name').value,
-                        activity: document.getElementById('hour-activity').value,
-                        hours: parseInt(document.getElementById('hour-amount').value),
-                        createdAt: new Date()
-                    });
-                    hideLoading();
-                    showToast("Hours saved to municipal record ledger.", "success");
-                    hoursForm.reset();
-                } catch(err) { hideLoading(); showToast(err.message, "error"); }
-            }, 450);
-        });
-
-        const annForm = document.getElementById('create-announcement-form');
-        annForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            if(!window.isAdminActive) {
-                showToast("Security Exception: Access Denied.", "error");
-                return;
+                });
             }
-            showLoading("Broadcasting notification payload...");
-            setTimeout(async () => {
-                try {
-                    await addDoc(collection(window.dbRef, "announcements"), {
-                        title: document.getElementById('ann-title').value,
-                        priority: document.getElementById('ann-priority').value,
-                        desc: document.getElementById('ann-desc').value,
-                        createdAt: new Date()
-                    });
-                    hideLoading();
-                    showToast("Announcement distributed to resident terminals.", "success");
-                    annForm.reset();
-                    toggleModal('announcement-modal');
-                } catch (err) { hideLoading(); showToast(err.message, "error"); }
-            }, 700);
-        });
 
-        const donationForm = document.getElementById('donation-form');
-        donationForm.addEventListener('submit', async (e) => {
+            // Live Stream 2: Dynamic Volunteer Ledger
+            onSnapshot(collection(db, "volunteers"), (snapshot) => {
+                const tbody = document.getElementById('volunteer-table-body');
+                tbody.innerHTML = "";
+                snapshot.docs.forEach(docSnap => {
+                    const d = docSnap.data();
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td class="px-6 py-4 text-sm font-medium text-gray-900 ${window.isAdminActive ? 'edit-input' : ''}" contenteditable="${window.isAdminActive}" data-id="${docSnap.id}" data-field="name">${d.name || ''}</td>
+                        <td class="px-6 py-4 text-sm text-gray-500 ${window.isAdminActive ? 'edit-input' : ''}" contenteditable="${window.isAdminActive}" data-id="${docSnap.id}" data-field="skills">${d.skills || ''}</td>
+                        <td class="px-6 py-4 text-sm text-gray-500">${d.availability || ''}</td>
+                        <td class="px-6 py-4 text-sm admin-only-action ${window.isAdminActive ? '' : 'hidden'}">
+                            <button class="text-red-600 hover:text-red-900 delete-vol-btn" data-id="${docSnap.id}"><i class="fa-solid fa-trash-can"></i></button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+                attachAdminTableListeners("volunteers");
+            });
+
+            // Live Stream 3: Hourly Contribution Leaderboards
+            onSnapshot(query(collection(db, "hours"), orderBy("hours", "desc")), (snapshot) => {
+                const container = document.getElementById('hours-leaderboard');
+                container.innerHTML = "";
+                let index = 1;
+                snapshot.docs.forEach(docSnap => {
+                    const d = docSnap.data();
+                    const div = document.createElement('div');
+                    div.className = "flex items-center justify-between p-3 bg-gray-50 rounded-xl border border-gray-100 hover:shadow-sm transition-all";
+                    div.innerHTML = `
+                        <div class="flex items-center space-x-3">
+                            <span class="w-6 h-6 bg-indigo-100 text-indigo-700 rounded-full flex items-center justify-center text-xs font-bold">#${index++}</span>
+                            <div>
+                                <h4 class="font-bold text-gray-900 ${window.isAdminActive ? 'edit-input px-1' : ''}" contenteditable="${window.isAdminActive}" data-id="${docSnap.id}" data-field="name">${d.name || ''}</h4>
+                                <p class="text-xs text-gray-500 ${window.isAdminActive ? 'edit-input px-1' : ''}" contenteditable="${window.isAdminActive}" data-id="${docSnap.id}" data-field="activity">${d.activity || ''}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span class="text-sm font-extrabold text-indigo-600 ${window.isAdminActive ? 'edit-input px-2' : ''}" contenteditable="${window.isAdminActive}" data-id="${docSnap.id}" data-field="hours">${d.hours || 0}</span>
+                            <span class="text-xs font-medium text-gray-400">hrs</span>
+                        </div>
+                    `;
+                    container.appendChild(div);
+                });
+                attachAdminLeaderboardListeners();
+            });
+
+            // Live Stream 4: Donation Matrix
+            onSnapshot(collection(db, "donations"), (snapshot) => {
+                const tbody = document.getElementById('donation-table-body');
+                tbody.innerHTML = "";
+                snapshot.docs.forEach(docSnap => {
+                    const d = docSnap.data();
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td class="px-6 py-4 text-sm font-medium text-gray-900">${d.name || ''}</td>
+                        <td class="px-6 py-4 text-sm text-emerald-600 font-bold">${d.item || ''}</td>
+                        <td class="px-6 py-4 text-sm text-gray-500">${d.target || ''}</td>
+                        <td class="px-6 py-4 text-sm admin-only-action ${window.isAdminActive ? '' : 'hidden'}">
+                            <button class="text-red-600 hover:text-red-900 delete-don-btn" data-id="${docSnap.id}"><i class="fa-solid fa-trash-can"></i></button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+                attachDonationDeleteListeners();
+            });
+
+            // Live Stream 5: Event Matrix Components
+            onSnapshot(query(collection(db, "events"), orderBy("date", "asc")), (snapshot) => {
+                const grid = document.getElementById('events-grid');
+                grid.innerHTML = "";
+                snapshot.docs.forEach(docSnap => {
+                    const d = docSnap.data();
+                    const card = document.createElement('div');
+                    card.className = "bg-white rounded-xl shadow-sm border p-6 flex flex-col justify-between hover:shadow-md transition-all";
+                    card.innerHTML = `
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-2.5 py-1 text-xs font-bold uppercase rounded bg-blue-50 text-blue-700 tracking-wide">${d.category || 'Event'}</span>
+                                <span class="text-xs text-gray-400 font-medium">${new Date(d.date).toLocaleDateString()}</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-2 ${window.isAdminActive ? 'edit-input' : ''}" contenteditable="${window.isAdminActive}" data-id="${docSnap.id}" data-field="title">${d.title || ''}</h3>
+                            <p class="text-gray-600 text-sm mb-4 ${window.isAdminActive ? 'edit-input' : ''}" contenteditable="${window.isAdminActive}" data-id="${docSnap.id}" data-field="desc">${d.desc || ''}</p>
+                        </div>
+                        <div class="pt-4 border-t border-gray-50 flex items-center justify-between">
+                            <button class="bg-blue-50 text-blue-600 hover:bg-blue-100 font-bold text-xs px-4 py-2 rounded-lg transition-all join-event-btn" data-id="${docSnap.id}" data-title="${d.title}">Register Intent</button>
+                            ${window.isAdminActive ? `<button class="text-red-600 text-sm hover:underline delete-event-btn" data-id="${docSnap.id}"><i class="fa-solid fa-trash-can"></i> Remove</button>` : ''}
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+                attachEventCardListeners();
+            });
+
+            // Live Stream 6: Public Notices System
+            onSnapshot(query(collection(db, "announcements"), orderBy("postedAt", "desc")), (snapshot) => {
+                const container = document.getElementById('announcements-container');
+                container.innerHTML = "";
+                snapshot.docs.forEach(docSnap => {
+                    const d = docSnap.data();
+                    let contextColor = "bg-white border-gray-200";
+                    let flag = '<i class="fa-solid fa-bell text-blue-500"></i>';
+                    if (d.priority === 'Important') { contextColor = "bg-amber-50/50 border-amber-200 shadow-sm"; flag = '<i class="fa-solid fa-circle-exclamation text-amber-500"></i>'; }
+                    if (d.priority === 'Emergency') { contextColor = "bg-red-50 border-red-200 animate-pulse shadow-md"; flag = '<i class="fa-solid fa-triangle-exclamation text-red-600"></i>'; }
+
+                    const element = document.createElement('div');
+                    element.className = `p-5 rounded-xl border flex flex-col justify-between ${contextColor}`;
+                    element.innerHTML = `
+                        <div class="flex items-start space-x-3">
+                            <div class="mt-1">${flag}</div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="font-bold text-gray-900 ${window.isAdminActive ? 'edit-input' : ''}" contenteditable="${window.isAdminActive}" data-id="${docSnap.id}" data-field="title">${d.title || ''}</h3>
+                                    <span class="text-xs text-gray-400">${d.postedAt ? new Date(d.postedAt.toDate()).toLocaleDateString() : ''}</span>
+                                </div>
+                                <p class="text-sm text-gray-600 mt-1 ${window.isAdminActive ? 'edit-input' : ''}" contenteditable="${window.isAdminActive}" data-id="${docSnap.id}" data-field="desc">${d.desc || ''}</p>
+                            </div>
+                        </div>
+                        ${window.isAdminActive ? `<div class="mt-3 pt-2 border-t border-dashed border-gray-200 flex justify-end"><button class="text-xs text-red-600 hover:underline delete-ann-btn" data-id="${docSnap.id}"><i class="fa-solid fa-trash-can"></i> Delete Broadcast</button></div>` : ''}
+                    `;
+                    container.appendChild(element);
+                });
+                attachAnnouncementListeners();
+            });
+
+            // Live Stream 7: Administrative Attendees Master Feed Log
+            if (window.isAdminActive) {
+                onSnapshot(query(collection(db, "participants"), orderBy("registeredAt", "desc")), (snapshot) => {
+                    const tbody = document.getElementById('admin-participants-table-body');
+                    tbody.innerHTML = "";
+                    snapshot.docs.forEach(docSnap => {
+                        const d = docSnap.data();
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td class="px-6 py-4 text-sm font-medium text-gray-900">${d.residentName || 'Anonymous'}</td>
+                            <td class="px-6 py-4 text-sm text-gray-500">${d.eventTitle || 'Unspecified Event'}</td>
+                            <td class="px-6 py-4 text-sm text-gray-400">${d.registeredAt ? new Date(d.registeredAt.toDate()).toLocaleString() : ''}</td>
+                            <td class="px-6 py-4 text-sm"><button class="text-red-600 hover:underline delete-participant-btn" data-id="${docSnap.id}">Revoke Access</button></td>
+                        `;
+                        tbody.appendChild(tr);
+                    });
+                    attachParticipantDeleteListeners();
+                });
+            }
+        }
+
+        // --- FORMS SUBMISSION OPERATIONS INTERACTION HUB ---
+        document.getElementById('volunteer-form').addEventListener('submit', async (e) => {
             e.preventDefault();
-            showLoading("Updating transactional public vault balances...");
-            setTimeout(async () => {
-                try {
-                    await addDoc(collection(window.dbRef, "donations"), {
-                        name: document.getElementById('don-name').value || "Anonymous",
-                        item: document.getElementById('don-item').value,
-                        target: document.getElementById('don-target').value,
-                        createdAt: new Date()
-                    });
-                    hideLoading();
-                    showToast("Contribution saved to community asset ledger.", "success");
-                    donationForm.reset();
-                    document.getElementById('don-name').value = "Anonymous";
-                } catch (err) { hideLoading(); showToast(err.message, "error"); }
-            }, 500);
+            const payload = {
+                name: document.getElementById('vol-name').value,
+                skills: document.getElementById('vol-skills').value,
+                availability: document.getElementById('vol-avail').value
+            };
+            await addDoc(collection(db, "volunteers"), payload);
+            document.getElementById('volunteer-form').reset();
+            showToast("Volunteer registration processed successfully.");
         });
-    </script>
 
-    <!-- NAVIGATION AND DOM TOGGLES -->
-    <script>
-        function switchTab(tabId) {
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-            const element = document.getElementById(tabId);
-            if(element) element.classList.remove('hidden');
-            
-            // Sync Desktop Nav Active State Highlights
-            document.querySelectorAll('.nav-link').forEach(btn => {
-                btn.classList.remove('bg-blue-800');
-                if(btn.getAttribute('onclick').includes(`'${tabId}'`)) {
-                    btn.classList.add('bg-blue-800');
-                }
+        document.getElementById('hours-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const payload = {
+                name: document.getElementById('hour-name').value,
+                activity: document.getElementById('hour-activity').value,
+                hours: parseInt(document.getElementById('hour-amount').value, 10)
+            };
+            await addDoc(collection(db, "hours"), payload);
+            document.getElementById('hours-form').reset();
+            showToast("Civic engagement hours recorded.");
+        });
+
+        document.getElementById('donation-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const payload = {
+                name: document.getElementById('don-name').value || "Anonymous",
+                item: document.getElementById('don-item').value,
+                target: document.getElementById('don-target').value
+            };
+            await addDoc(collection(db, "donations"), payload);
+            document.getElementById('donation-form').reset();
+            showToast("Contribution ledger finalized.");
+        });
+
+        document.getElementById('create-event-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const payload = {
+                title: document.getElementById('event-title').value,
+                category: document.getElementById('event-category').value,
+                date: document.getElementById('event-date').value,
+                desc: document.getElementById('event-desc').value
+            };
+            await addDoc(collection(db, "events"), payload);
+            toggleModal('event-modal');
+            document.getElementById('create-event-form').reset();
+            showToast("Event created and synchronized.");
+        });
+
+        document.getElementById('create-announcement-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const payload = {
+                title: document.getElementById('ann-title').value,
+                priority: document.getElementById('ann-priority').value,
+                desc: document.getElementById('ann-desc').value,
+                postedAt: new Date()
+            };
+            await addDoc(collection(db, "announcements"), payload);
+            toggleModal('announcement-modal');
+            document.getElementById('create-announcement-form').reset();
+            showToast("Notice broadcasted onto the live feed.");
+        });
+
+        // --- ADMINISTRATIVE IN-PLACE MUTATION / DELETION ACTION ENGINES ---
+        function attachAdminTableListeners(targetCollection) {
+            document.querySelectorAll(`#volunteer-table-body [contenteditable="true"]`).forEach(cell => {
+                cell.onblur = async (e) => {
+                    const id = e.target.getAttribute('data-id');
+                    const field = e.target.getAttribute('data-field');
+                    const val = e.target.innerText.trim();
+                    await updateDoc(doc(db, targetCollection, id), { [field]: val });
+                    showToast("Database changes saved dynamically.");
+                };
             });
-
-            // Sync Mobile Nav Drawer Active Highlights
-            document.querySelectorAll('.mobile-nav-link').forEach(btn => {
-                btn.classList.remove('bg-blue-900');
-                if(btn.getAttribute('onclick').includes(`'${tabId}'`)) {
-                    btn.classList.add('bg-blue-900');
-                } else {
-                    btn.classList.add('hover:bg-blue-900/50');
-                }
+            document.querySelectorAll('.delete-vol-btn').forEach(btn => {
+                btn.onclick = async (e) => {
+                    const id = btn.getAttribute('data-id');
+                    if (await confirmDestructiveAction("Are you sure you want to remove this volunteer credential profile?")) {
+                        await deleteDoc(doc(db, "volunteers", id));
+                        showToast("Volunteer record destroyed.", "warning");
+                    }
+                };
             });
         }
 
-        // Dedicated Mobile Router Interceptor adding view closing triggers
-        function switchTabMobile(tabId) {
-            switchTab(tabId);
-            toggleMobileDrawer();
+        function attachAdminLeaderboardListeners() {
+            document.querySelectorAll(`#hours-leaderboard [contenteditable="true"]`).forEach(cell => {
+                cell.onblur = async (e) => {
+                    const id = e.target.getAttribute('data-id');
+                    const field = e.target.getAttribute('data-field');
+                    let val = e.target.innerText.trim();
+                    if(field === 'hours') val = parseInt(val, 10) || 0;
+                    await updateDoc(doc(db, "hours", id), { [field]: val });
+                    showToast("Leaderboard metrics modified.");
+                };
+            });
         }
 
-        function toggleMobileDrawer() {
-            const drawer = document.getElementById('mobile-drawer');
-            drawer.classList.toggle('hidden');
+        function attachDonationDeleteListeners() {
+            document.querySelectorAll('.delete-don-btn').forEach(btn => {
+                btn.onclick = async () => {
+                    const id = btn.getAttribute('data-id');
+                    if (await confirmDestructiveAction("Delete this public transaction profile?")) {
+                        await deleteDoc(doc(db, "donations", id));
+                        showToast("Transaction node pruned.", "warning");
+                    }
+                };
+            });
         }
 
-        function toggleModal(modalId) { document.getElementById(modalId).classList.toggle('hidden'); }
+        function attachEventCardListeners() {
+            document.querySelectorAll(`#events-grid [contenteditable="true"]`).forEach(cell => {
+                cell.onblur = async (e) => {
+                    const id = e.target.getAttribute('data-id');
+                    const field = e.target.getAttribute('data-field');
+                    const val = e.target.innerText.trim();
+                    await updateDoc(doc(db, "events", id), { [field]: val });
+                    showToast("Event context altered natively.");
+                };
+            });
+            document.querySelectorAll('.delete-event-btn').forEach(btn => {
+                btn.onclick = async () => {
+                    const id = btn.getAttribute('data-id');
+                    if (await confirmDestructiveAction("Purge this community event entry from the global feed?")) {
+                        await deleteDoc(doc(db, "events", id));
+                        showToast("Event contextual nodes expunged.", "warning");
+                    }
+                };
+            });
+            document.querySelectorAll('.join-event-btn').forEach(btn => {
+                btn.onclick = async () => {
+                    const eventId = btn.getAttribute('data-id');
+                    const eventTitle = btn.getAttribute('data-title');
+                    const currentUser = auth.currentUser;
+                    
+                    await addDoc(collection(db, "participants"), {
+                        eventId: eventId,
+                        eventTitle: eventTitle,
+                        residentName: currentUser ? currentUser.email : "Anonymous Resident",
+                        registeredAt: new Date()
+                    });
+                    showToast(`Successfully registered your intent for: ${eventTitle}`);
+                };
+            });
+        }
+
+        function attachAnnouncementListeners() {
+            document.querySelectorAll(`#announcements-container [contenteditable="true"]`).forEach(cell => {
+                cell.onblur = async (e) => {
+                    const id = e.target.getAttribute('data-id');
+                    const field = e.target.getAttribute('data-field');
+                    const val = e.target.innerText.trim();
+                    await updateDoc(doc(db, "announcements", id), { [field]: val });
+                    showToast("Broadcast message contextual text modified.");
+                };
+            });
+            document.querySelectorAll('.delete-ann-btn').forEach(btn => {
+                btn.onclick = async () => {
+                    const id = btn.getAttribute('data-id');
+                    if (await confirmDestructiveAction("Withdraw this announcement entry from the shared civic dashboard?")) {
+                        await deleteDoc(doc(db, "announcements", id));
+                        showToast("Broadcast node severed.", "warning");
+                    }
+                };
+            });
+        }
+
+        function attachParticipantDeleteListeners() {
+            document.querySelectorAll('.delete-participant-btn').forEach(btn => {
+                btn.onclick = async () => {
+                    const id = btn.getAttribute('data-id');
+                    if (await confirmDestructiveAction("Revoke this resident's registered operational intent for the event?")) {
+                        await deleteDoc(doc(db, "participants", id));
+                        showToast("Resident entry authorization revoked.", "warning");
+                    }
+                };
+            });
+        }
     </script>
 </body>
 </html>
